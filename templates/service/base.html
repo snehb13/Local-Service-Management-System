@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% comment %} <link rel="stylesheet" href="{% static 'css/style.css' %}"> {% endcomment %}
+</head>
+<body>
+    {% comment %} //check rol for navbar... {% endcomment %}
+    {% if request.user.role == 'owner' %}
+        {% include 'service/admin/admin_siderbar.html' %}
+    {% elif request.user.role == 'user' %}
+        {% include 'service/user/user_navbar.html' %}
+    {% elif request.user.role == 'service provider' %}
+        {% include 'service/service provider/service_provider_navbar.html' %}
+    {% endif %}
+    {% block content %}
+    {% endblock %}
+    footer...
+</body>
+</html>
